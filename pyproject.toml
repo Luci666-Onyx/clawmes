@@ -53,7 +53,8 @@ dependencies = [
     # QR rendering for the Hermes Desktop connect card. Pinned WITHOUT the
     # [pil] extra so only pure-Python qrcode is pulled in (no Pillow / C
     # extensions); we use the SvgPathImage factory. BSD-licensed.
-    "qrcode>=8.0",
+    # Hermes core pins qrcode==7.4.2 on Python 3.14; allow 8.x elsewhere.
+    "qrcode>=7.4.2",
 ]
 
 [project.optional-dependencies]
@@ -81,7 +82,8 @@ mcp = [
     "mcp>=1.0,<2",
 ]
 all = [
-    "clawmes[dev,test-network,mcp]",
+    # Excludes [mcp]: Hermes core pins mcp==2.3.0, this extra asks for <2.
+    "clawmes[dev,test-network]",
 ]
 
 [project.entry-points."hermes_agent.plugins"]
